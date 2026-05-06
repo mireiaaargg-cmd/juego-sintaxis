@@ -1,0 +1,224 @@
+```html id="evausyn10"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sintaxis EVAU PRO</title>
+
+<style>
+body{
+  font-family: Arial;
+  background: linear-gradient(135deg,#1e3c72,#2a5298);
+  color:white;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  color:black;
+  padding:25px;
+  border-radius:20px;
+  max-width:650px;
+  margin:40px auto;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  transition:0.4s;
+}
+
+input{
+  width:85%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-top:10px;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#1e3c72;
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#2a5298;
+}
+
+.correcto{ color:green; }
+.incorrecto{ color:red; }
+
+.barra{
+  height:10px;
+  background:#ddd;
+  border-radius:10px;
+}
+
+.progreso{
+  height:10px;
+  background:#1e3c72;
+  width:0%;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.fade{
+  animation: fade 0.4s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Sintaxis EVAU PRO</h1>
+
+<div class="card fade">
+  <div class="barra"><div id="progreso" class="progreso"></div></div>
+
+  <h2 id="oracion"></h2>
+  <p id="pregunta"></p>
+
+  <input id="respuesta" placeholder="Escribe tu análisis...">
+
+  <br>
+  <button onclick="comprobar()">Comprobar</button>
+
+  <p id="feedback"></p>
+  <p id="puntos"></p>
+</div>
+
+<script>
+
+const oracionEl = document.getElementById("oracion");
+const preguntaEl = document.getElementById("pregunta");
+const respuestaEl = document.getElementById("respuesta");
+const feedbackEl = document.getElementById("feedback");
+const puntosEl = document.getElementById("puntos");
+const progresoEl = document.getElementById("progreso");
+
+let preguntas = [
+{
+oracion:"Cuando llegues a casa, llámame porque te necesito.",
+pregunta:"Analiza el tipo de oración compuesta.",
+correcta:"compuesta por subordinación adverbial de tiempo y causal",
+explicacion:"Hay dos subordinadas: 'cuando llegues' (tiempo) y 'porque te necesito' (causal)."
+},
+{
+oracion:"Quiero que vengas conmigo mañana.",
+pregunta:"Analiza la subordinada.",
+correcta:"subordinada sustantiva de complemento directo",
+explicacion:"'que vengas conmigo' funciona como CD del verbo 'quiero'."
+},
+{
+oracion:"El libro que compré ayer es interesante.",
+pregunta:"Analiza la subordinada.",
+correcta:"subordinada adjetiva especificativa",
+explicacion:"Modifica al núcleo 'libro'."
+},
+{
+oracion:"Aunque llueva mucho, iremos al parque.",
+pregunta:"Tipo de oración.",
+correcta:"compuesta por subordinación adverbial concesiva",
+explicacion:"'aunque llueva' expresa concesión."
+},
+{
+oracion:"Pedro estudia y María trabaja.",
+pregunta:"Tipo de coordinación.",
+correcta:"coordinada copulativa",
+explicacion:"Se unen acciones mediante 'y'."
+},
+{
+oracion:"Pedro vino pero se fue pronto.",
+pregunta:"Tipo de coordinación.",
+correcta:"coordinada adversativa",
+explicacion:"'pero' expresa oposición."
+},
+{
+oracion:"Dime si vendrás mañana.",
+pregunta:"Tipo de subordinada.",
+correcta:"subordinada sustantiva interrogativa indirecta",
+explicacion:"Introduce una pregunta indirecta."
+},
+{
+oracion:"Hazlo como te dije ayer.",
+pregunta:"Tipo de subordinada.",
+correcta:"subordinada adverbial de modo",
+explicacion:"Indica cómo realizar la acción."
+},
+{
+oracion:"Te llamaré cuando termine el trabajo.",
+pregunta:"Tipo de subordinada.",
+correcta:"subordinada adverbial de tiempo",
+explicacion:"Indica el momento de la acción."
+},
+{
+oracion:"El profesor explicó el tema con claridad.",
+pregunta:"Identifica complemento circunstancial.",
+correcta:"complemento circunstancial de modo",
+explicacion:"'con claridad' indica cómo se realiza la acción."
+}
+];
+
+let i = 0;
+let puntos = 0;
+
+function cargar(){
+  let p = preguntas[i];
+  oracionEl.innerText = p.oracion;
+  preguntaEl.innerText = p.pregunta;
+  respuestaEl.value = "";
+  feedbackEl.innerText = "";
+
+  document.querySelector(".card").classList.add("fade");
+  setTimeout(()=>{
+    document.querySelector(".card").classList.remove("fade");
+  },300);
+
+  progresoEl.style.width = (i/preguntas.length)*100 + "%";
+}
+
+function normalizar(t){
+  return t.toLowerCase().trim();
+}
+
+function comprobar(){
+  let p = preguntas[i];
+  let user = normalizar(respuestaEl.value);
+  let correcta = normalizar(p.correcta);
+
+  if(user === correcta){
+    feedbackEl.innerHTML = "<span class='correcto'>✔ Correcto</span>";
+    puntos++;
+  }else{
+    feedbackEl.innerHTML =
+      "<span class='incorrecto'>❌ Incorrecto</span><br>" +
+      "✔ Respuesta correcta: " + p.correcta + "<br>" +
+      p.explicacion;
+  }
+
+  puntosEl.innerText = "Puntos: " + puntos;
+
+  setTimeout(()=>{
+    i++;
+    if(i < preguntas.length){
+      cargar();
+    }else{
+      document.querySelector(".card").innerHTML =
+        "<h2>🎉 EVAU completada</h2><p>Puntuación: "+puntos+"/10</p>";
+    }
+  },2500);
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>
+```
